@@ -7,6 +7,9 @@ const money = n => `₹${Number(n || 0).toFixed(2).replace(/\.00$/, '')}`;
 const dateLabel = d => new Date(`${d}T12:00:00`).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});
 const todaySunday = () => { const d=new Date(), delta=(7-d.getDay())%7; d.setDate(d.getDate()+delta); return d.toISOString().slice(0,10); };
 const esc = s => String(s || '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initialParams = new URLSearchParams(location.search);
+if (initialParams.get('uid')) localStorage.setItem('porottaClubTeacherToken', initialParams.get('uid'));
+if (!initialParams.get('uid') && !initialParams.get('admin') && localStorage.getItem('porottaClubTeacherToken')) location.replace(`${location.pathname}?uid=${encodeURIComponent(localStorage.getItem('porottaClubTeacherToken'))}`);
 let db, state={teachers:[],weeks:[],orders:[],payments:[]}, deferredPrompt, activeTab='board', selectedWeekId='';
 
 try { if (firebaseConfig.apiKey.startsWith('PASTE_')) throw new Error('Firebase is not configured'); db=getFirestore(initializeApp(firebaseConfig)); }
